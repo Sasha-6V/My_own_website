@@ -1,0 +1,181 @@
+body{
+    font-family:'Poppins',sans-serif;
+    color:white;
+    min-height:100vh;
+    padding:100px 20px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+
+/* переливающийся фон */
+    background:linear-gradient(270deg,#1e3c72,#2a5298,#6a11cb,#2575fc,#ff416c);
+    background-size:800% 800%;
+    animation:bgMove 18s ease infinite;
+}
+iframe,h1,p,h2,ul,img,a{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,0.15);
+    padding:20px;
+    margin:auto;
+    animation:fadeUp 1s ease;
+}
+h1 {
+    color: #0007c5; /* Цвет заголовка */
+    font-size: 40px; /* Размер шрифта в пунктах */
+    font-family: Georgia, serif; /* Семейство шрифтов */
+    animation: color-change 20s infinite;
+    transition: 0.5s;
+}
+h1:hover {
+    box-shadow:0 0 20px rgb(211, 61, 53),0 0 40px rgb(211, 61, 53);
+    transform:scale(1.05);
+}
+p {
+    color: #d1d1d1; /* Цвет текста */
+    font-size: 16px; /* Размер шрифта в пунктах */
+    font-family: Arial,  sans-serif; /* Семейство шрифтов */
+    background: rgb(53, 111, 211);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    text-align:center;
+    transition: 0.3s;
+}
+p:hover {
+    box-shadow:0 0 20px rgb(53, 111, 211),0 0 40px rgb(53, 111, 211);
+}
+h2 {
+    color: #f04141; /* Цвет подзаголовка */
+    font-size: 24px; /* Размер шрифта в пунктах */
+    font-family: Georgia, serif; /* Семейство шрифтов */
+    transition: color 0.3s ease;
+    transition: 0.3s;
+}
+h2:hover {
+    box-shadow:0 0 20px rgb(53, 111, 211),0 0 40px rgb(53, 111, 211);
+    transform:scale(1.03);
+}
+
+li {
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    transition: box-shadow 0.3s ease;
+}
+li:hover {
+    box-shadow: 0 4px 16px rgba(0, 255, 255, 0.5);
+}
+img {
+    transition:0.35s;
+    transform:scale(0.97);
+}
+img:hover {
+    transform:scale(1);
+}
+iframe {
+    text-align:center;
+    transition: 0.5s;
+}
+iframe:hover {
+    box-shadow:0 0 20px rgb(53, 111, 211),0 0 40px rgb(53, 111, 211);
+    transform:scale(1.05);
+}
+a {
+    color: #d1d1d1; /* Цвет текста */
+    font-size: 16px; /* Размер шрифта в пунктах */
+    font-family: Arial,  sans-serif; /* Семейство шрифтов */
+    background: #ff416c;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    text-align:center;
+    transition:0.35s;
+}
+a:hover{
+    transform:scale(1.07);
+    box-shadow:0 0 20px #ff416c,0 0 40px #ff416c;
+}
+@keyframes color-change {
+    0%   { color: blue; }
+    25%   { color: rgb(255, 234, 0); }
+    50%  { color: red; }
+    75%   { color: rgb(0, 255, 34); }
+    100% { color: blue; }
+}
+@keyframes bgMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+@keyframes fadeUp{
+from
+{
+    opacity:0;
+    transform:translateY(25px);
+}
+to
+{
+    opacity:1;
+    transform:translateY(0);
+}
+}
+
+
+/* Общие стили для шапки */
+header {
+    position: fixed; /* Закрепляем меню наверху */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+header .head {  
+    display: flex;  
+    align-items: center; /* Центрируем лого и меню по вертикали */
+    justify-content: space-between; /* Лого слева, меню справа */
+    background: rgba(0, 0, 0, 0.8); /* Полупрозрачный черный */
+    backdrop-filter: blur(10px);
+    padding: 10px 40px;
+    height: 80px;
+    box-sizing: border-box;
+} 
+
+
+header .logo img {  
+    height: 60px; /* Фиксированная высота для лого */
+    width: auto;
+    border-radius: 8px;
+    padding: 0; /* Убираем лишние отступы, которые заданы глобально */
+}
+
+header .head .menu ul { 
+    display: flex;  
+    list-style: none; /* Убираем точки у списка */
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+    background: none; /* Убираем фон, который прилетел из общих стилей */
+    border: none;
+} 
+
+header .head .menu li {
+    margin: 0;
+    padding: 0;
+}
+header .head .menu a { 
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    transition: 0.3s;
+}
+header .head .menu a:hover {
+    background: #ff416c;
+    color: white;
+    box-shadow: 0 0 15px #ff416c;
+}
